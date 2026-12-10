@@ -4,7 +4,7 @@
 
 ## 下载与安装
 
-1. 退出游戏和启动器。[下载一键安装包](https://raw.githubusercontent.com/DangoYoung/Onimusha3-ZH-CN-Fixes/main/downloads/Onimusha3-ZH-CN-Fixes.zip)
+1. 退出游戏和启动器。[下载一键安装包](https://github.com/DangoYoung/Onimusha3-ZH-CN-Fixes/releases/latest/download/Onimusha3-ZH-CN-Fixes.zip)
 2. 把 ZIP 里的全部内容解压到 `oni3.exe` 所在的游戏根目录。确认 `Install-Fixes.cmd` 和 `Onimusha3-ZH-CN-Fixes` 文件夹都与 `oni3.exe` 并列。
 3. 双击 `Install-Fixes.cmd`，允许管理员权限以写入注册表。看到 `Installation complete` 后，双击 `oni3.exe` 启动游戏。
 
