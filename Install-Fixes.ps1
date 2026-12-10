@@ -79,7 +79,8 @@ try {
     $loader = Join-Path $payload 'dinput8.dll'
     $plugin = Join-Path $payload $asiName
     $mirrorFix = Join-Path $payload 'Fix-Mirror.ps1'
-    foreach ($file in @($loader, $plugin, $mirrorFix)) {
+    $eiffelFix = Join-Path $payload 'Install-EiffelDocumentFix.ps1'
+    foreach ($file in @($loader, $plugin, $mirrorFix, $eiffelFix)) {
         if (-not [IO.File]::Exists($file)) {
             throw "Missing installer file: $file"
         }
@@ -112,6 +113,7 @@ try {
         }
 
         & $mirrorFix -GamePath $gamePath
+        & $eiffelFix -GamePath $gamePath
         $scriptsPath = Join-Path $gamePath 'scripts'
         [void][IO.Directory]::CreateDirectory($scriptsPath)
         Install-GameFile $loader (Join-Path $gamePath 'dinput8.dll')

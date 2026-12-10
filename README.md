@@ -1,6 +1,6 @@
 # 鬼武者 3 简体中文版修复
 
-适用于 2005 年简体中文 PC 版 1.0.0.1。安装包包含窗口和宽屏修正、游戏注册表配置，以及动物园破魔镜报错修复。宽屏补丁也修正了 16:9 下过场 CG 和读档背景折叠的问题。
+适用于 2005 年简体中文 PC 版 1.0.0.1。安装包包含窗口和宽屏修正、游戏注册表配置，以及动物园破魔镜和埃菲尔铁塔书页报错修复。宽屏补丁也修正了 16:9 下过场 CG 和读档背景折叠的问题。
 
 ## 下载与安装
 
@@ -15,6 +15,18 @@
 使用动物园研究所幻魔科学家 Boss 房门前的破魔镜打开「保存」或「强化」时，游戏可能弹出 `Error .\class\c_moji.cpp:3045`。安装脚本会校验本机游戏资源，并修正 `Image\Area\area809.ldt` 的简中字形索引。
 
 如需还原破魔镜资源，退出游戏后，将同目录的 `area809.ldt.before-mirror-fix.bak` 复制为 `area809.ldt` 并覆盖当前文件。
+
+## 埃菲尔铁塔《时空研究书 六》
+
+在埃菲尔铁塔第二观景台拾取《时空研究书 六》时，游戏可能弹出 `Error .\class\c_vram.cpp:818`。一键安装包会修复这个问题。若只安装这一项，可把 [Install-EiffelDocumentFix.ps1](Install-EiffelDocumentFix.ps1) 放到 `oni3.exe` 同一目录，再从该目录运行以下命令。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-EiffelDocumentFix.ps1
+```
+
+脚本直接处理游戏已有的 `Image\Item\monjo7a.ldt`。它裁掉简中和繁中第 5 张字图的透明下半部，保留全部文字像素和调色板。书页少占 `0x80` 个纹理分配块，书页与菜单合计正好符合原版纹理池容量。这项修复只需一个脚本，也会自动停用之前安装的铁塔修复 ASI。
+
+如需还原书页，退出游戏后，用同目录的 `monjo7a.ldt.before-eiffel-resource-fix.bak` 覆盖 `monjo7a.ldt`。
 
 ## 设置窗口分辨率
 
